@@ -1112,8 +1112,9 @@ wbox(51.24, 0.02, 8.6, 51.36, 6.78, 9.52, M.door); wbox(51.24, 0.02, 9.58, 51.36
 // circle centred on the east jamb with its free end due south of the hinge, over the concrete pad.
 // The door no longer sweeps the interior at all, so the furniture layout above stands with more
 // margin, and its outward swing over the patio (disc centre (33.3, 31), radius 2.95, X 30.35-33.3,
-// Z 31-33.95) is also clear: the nearest patio piece, the east chair at (30.9, 34.2), sits 4.0 ft
-// from the hinge. No other door and no furniture piece was changed in this round.
+// Z 31-33.95) is also clear of furniture. (The patio set then sat at X 26.1-30.9 in front of the
+// door's exit path; on 13-dic-2026 it was shifted west to X 22.6-27.4, under the 35SH window.)
+// No other door and no furniture piece was changed in this round.
 sofa(32.1, 23.85, -Math.PI / 2, 7.5); coffeeTable(28.0, 23.85, Math.PI / 2, 4.2, 2.3); tvConsole(22.95, 25.6, Math.PI / 2, 6.5);
 rug(25.3, 19.5, 33.4, 27.9); floorLamp(22.85, 30.3);
 // History: the armchair first stood in open floor at (27.3, 21.2), right in the entry path (Emanuel's
@@ -1193,9 +1194,12 @@ floorLamp(55.8, 33.8);
 }
 // Porch furniture
 for (const z of [3.0, 7.0]) { const g = grp(68.5, z, Math.PI / 2, true); g.position.y = -0.08; /* porch slab top */ lb(g, 2.2, 0.2, 2.2, M.wood, 0, 1.4, 0); lb(g, 2.2, 2.2, 0.2, M.wood, 0, 1.6, -1.0); lb(g, 0.15, 1.4, 2.2, M.wood, -1.0, 0, 0); lb(g, 0.15, 1.4, 2.2, M.wood, 1.0, 0, 0); }
-// Rear patio
-{ const g = grp(28.5, 34.2, 0, true); g.position.y = -0.18; lc(g, 1.7, 0.1, M.wood, 0, 2.4, 0, 32); lc(g, 0.15, 2.4, M.metal); } // rear pad top is at -0.18
-chair(26.1, 34.2, Math.PI / 2).position.y = -0.18; chair(30.9, 34.2, -Math.PI / 2).position.y = -0.18;
+// Rear patio: round table + 2 chairs shifted WEST (13-dic-2026, Emanuel's catch from the patio):
+// the set used to sit at X 28.5/26.1/30.9, right in front of the rear door (opening X 30.3-33.3) and
+// in its outward swing/exit path. Now centred at X 25.0 under the 35SH window (X 25.4-28.9), with the
+// east chair at 27.4: its east edge (~28.2) leaves the door front, swing disc and walk-out path clear.
+{ const g = grp(25.0, 34.2, 0, true); g.position.y = -0.18; lc(g, 1.7, 0.1, M.wood, 0, 2.4, 0, 32); lc(g, 0.15, 2.4, M.metal); } // rear pad top is at -0.18
+chair(22.6, 34.2, Math.PI / 2).position.y = -0.18; chair(27.4, 34.2, -Math.PI / 2).position.y = -0.18;
 // A/C condenser outside the south wall
 { const g = grp(46.5, 38.6, 0, true); lb(g, 3.1, 0.25, 3.1, M.concrete, 0, -0.62, 0); lb(g, 2.8, 2.6, 2.8, new THREE.MeshStandardMaterial({ color: 0x9fa4a8, roughness: .6, metalness: .3 }), 0, -0.37, 0); lc(g, 1.1, 0.05, M.dark, 0, 2.23); }
 // Landscaping

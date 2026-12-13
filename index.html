@@ -490,6 +490,23 @@ function addOpeningTrim(alongX, c, o, t, ext) {
       const l0 = pk, l1 = pk + toward * 0.4;
       bx(Math.min(af + f * 0.09, af + f * 0.13), Math.max(af + f * 0.09, af + f * 0.13), 2.97, 3.03, Math.min(l0, l1), Math.max(l0, l1), M.metal);
     }
+  } else if (o.kind === 'door' && o.leaf && o.leaf.out) {
+    // Exterior door that opens OUTWARD, as drawn in the sealed plan symbol: leaf open at 90 deg on
+    // its hinge jamb, pointing away from the wall on side o.leaf.side (flat slab + round knob,
+    // exterior style). Used by the family room rear door: hinge at the EAST jamb, opens south to
+    // the patio (sealed plan Sheet 2; corrected 13-dic-2026 at Emanuel's order).
+    const sd = o.leaf.side, lw = w - 0.05, lh = o.head - 0.05, lt = 0.15;
+    const hx = o.leaf.hinge === 'a' ? o.a + 0.05 + lt / 2 : o.b - 0.05 - lt / 2;
+    const pA = sd > 0 ? hT : -hT - lw, pB = sd > 0 ? hT + lw : -hT;
+    bx(hx - lt / 2, hx + lt / 2, 0.02, lh, pA, pB, o.leaf.mat || M.door);
+    const kp = sd * (hT + lw - 0.3); // knob near the free edge, on both faces (faces look along the wall axis)
+    for (const f of [-1, 1]) {
+      const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.03, 20), M.steel);
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 10), M.steel);
+      if (alongX) { rose.rotation.z = Math.PI / 2; } else { rose.rotation.x = Math.PI / 2; }
+      rose.position.set(...P(hx + f * (lt / 2 + 0.015), 3.1, kp)); knob.position.set(...P(hx + f * (lt / 2 + 0.1), 3.1, kp));
+      knob.castShadow = true; house.add(rose, knob);
+    }
   } else if (o.kind === 'door' && o.leaf) {
     // Open leaf swung fully open and resting flat against the inside face of the wall, next to the
     // hinge jamb (o.leaf.hinge 'a'|'b'), on side o.leaf.side (+1/-1 on the perpendicular axis).
@@ -516,7 +533,7 @@ wall(65.7, 15.5, 71, 15.5, TE, EXT_H, [], -1);  // step north of great room
 wall(71, 15.5, 71, 37, TE, EXT_H, [WIN(21.5, 24), WIN(31, 33.5)], 1); // east great room
 wall(34, 37, 71, 37, TE, EXT_H, [WIN(42.3, 44.8, 2.6)], 1);   // south bed2 + great
 wall(34, 31, 34, 37, TE, EXT_H, [], -1);                     // west of bed2 (patio notch)
-wall(6, 31, 34, 31, TE, EXT_H, [WIN(16.4, 18.4, 5.3, 7.3), WIN(25.4, 28.9), DOOR(30.3, 33.3, 6.83, { hinge: 'a', side: -1, mat: M.extDoor })], 1); // south family/baths, rear door at the family room's east end
+wall(6, 31, 34, 31, TE, EXT_H, [WIN(16.4, 18.4, 5.3, 7.3), WIN(25.4, 28.9), DOOR(30.3, 33.3, 6.83, { hinge: 'b', side: 1, out: true, mat: M.extDoor })], 1); // south family/baths, rear door at the family room's east end: opens OUTWARD to the patio, hinge at the east jamb, per the sealed plan (corrected 13-dic-2026)
 wall(6, 0, 6, 31, TE, EXT_H, [WIN(4.0, 7.1, 2.6), DOOR(12.6, 15.4, 6.83, { hinge: 'a', side: 1, swing: true }), WIN(17.9, 21.0, 2.6)], -1); // west master/storage: egress 25SH, 3'-0" exterior door to the uncovered concrete pad (sealed plan), 25SH
 
 /* interior partitions */
@@ -1086,10 +1103,17 @@ wbox(51.24, 0.02, 8.6, 51.36, 6.78, 9.52, M.door); wbox(51.24, 0.02, 9.58, 51.36
 // from the hinge): in real life the door could not close. Per Jorge's ruling the sofa and coffee
 // table move north to Z centre 23.85 (sofa SW corner 3.41 ft from the hinge, 0.46 ft clear of the
 // disc) and the rug is re-framed to Z 19.5-27.9 (nearest point 3.10 ft from the hinge). The doors
-// themselves are NOT touched and NOT closed: every leaf stays open exactly as modeled. Declared
-// open doubt (Jorge): on the sealed plan the rear door's arc is drawn on the patio side with the
-// hinge at the east jamb, the opposite of the model; to be resolved in a future doors round. The
-// furniture fix covers the modeled case, and the patio side has no furniture in its swing either.
+// themselves are NOT touched and NOT closed: every leaf stays open exactly as modeled.
+// DOOR RESOLVED (13-dic-2026, Emanuel's order after seeing the plan photo): the declared doubt is
+// closed. The rear door in the model was backwards vs the sealed plan; it is now corrected to the
+// plan: hinge at the EAST jamb (X 33.3), opens OUTWARD (south, to the patio), leaf open at 90 deg
+// pointing south from the east jamb, outside this room (leaf option { hinge: 'b', side: 1, out: true }
+// on the south wall). Verified against the sealed plan vectors: the plan's swing arc is a quarter
+// circle centred on the east jamb with its free end due south of the hinge, over the concrete pad.
+// The door no longer sweeps the interior at all, so the furniture layout above stands with more
+// margin, and its outward swing over the patio (disc centre (33.3, 31), radius 2.95, X 30.35-33.3,
+// Z 31-33.95) is also clear: the nearest patio piece, the east chair at (30.9, 34.2), sits 4.0 ft
+// from the hinge. No other door and no furniture piece was changed in this round.
 sofa(32.1, 23.85, -Math.PI / 2, 7.5); coffeeTable(28.0, 23.85, Math.PI / 2, 4.2, 2.3); tvConsole(22.95, 25.6, Math.PI / 2, 6.5);
 rug(25.3, 19.5, 33.4, 27.9); floorLamp(22.85, 30.3);
 // History: the armchair first stood in open floor at (27.3, 21.2), right in the entry path (Emanuel's

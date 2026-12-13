@@ -1072,7 +1072,12 @@ wbox(51.24, 0.02, 8.6, 51.36, 6.78, 9.52, M.door); wbox(51.24, 0.02, 9.58, 51.36
 }
 // Family room
 sofa(31.95, 26.3, -Math.PI / 2, 8); coffeeTable(27.9, 26.3, Math.PI / 2, 4.2, 2.3); tvConsole(22.95, 26.3, Math.PI / 2, 6.5);
-armchair(27.3, 21.2, 0.15); rug(25.1, 22.4, 33.3, 30.2); floorLamp(33.1, 21.3);
+armchair(32.4, 20.55, -Math.PI / 2); rug(25.1, 22.4, 33.3, 30.2); floorLamp(22.85, 30.15);
+// armchair moved 12-dic-2026 (Emanuel's catch): it stood in open floor at (27.3, 21.2), right in the
+// entry path from the hallway mouth / nook into the seating group, and the family tour camera at
+// (30.2, 17.6) ended up stuck against it. Now it sits against Wall D in line with the sofa, back to
+// the wall, facing the TV like the sofa; the floor lamp that shared that wall span moved to the
+// room's southwest corner, south end of the TV console, clear of the rear door leaf (X 27.35-30.3).
 // ceiling fixtures: fans in the bedrooms and living areas (Florida standard), domes in baths, halls and storage,
 // recessed cans over the kitchen counter run
 for (const [fx, fz] of [[13.2, 11.2], [42.6, 5.6], [42.4, 28.0], [28.4, 25.0], [61.0, 28.0]]) ceilFan(fx, fz);

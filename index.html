@@ -1075,12 +1075,23 @@ wbox(51.24, 0.02, 8.6, 51.36, 6.78, 9.52, M.door); wbox(51.24, 0.02, 9.58, 51.36
 // axis is TV west / sofa east, and every armchair spot landed either on the entry diagonal from the
 // hallway mouth or jammed against the sofa's north arm with only its tip on the rug. One piece less
 // is the right call for this room. The console sits 0.3 ft south of the sofa axis at Jorge's order so
-// its north end clears the Master door jamb (Z 21.67) by 0.58 ft. Door sweeps verified in the model
-// before publishing, as Jorge required: the rear door leaf rests flat on the EXTERIOR face of the
-// south wall (it never sweeps the room) and the Master door leaf stands inside the Master, so
-// neither sweep reaches the sofa or the console.
-sofa(32.1, 25.3, -Math.PI / 2, 7.5); coffeeTable(28.0, 25.3, Math.PI / 2, 4.2, 2.3); tvConsole(22.95, 25.6, Math.PI / 2, 6.5);
-rug(25.3, 21.0, 33.4, 29.6); floorLamp(22.85, 30.3);
+// its north end clears the Master door jamb (Z 21.67) by 0.58 ft (final position below: console does
+// not move at all, its north end at Z 22.35 clears the jamb by 0.68 ft).
+// SWEEP CORRECTION (Jorge's verdict, 12-dic-2026, third round): an earlier note here claimed the rear
+// door leaf rests flat on the EXTERIOR face of the south wall and never sweeps the room. THAT WAS
+// FALSE, and Jorge withdrew it in writing. The leaf as modeled has its hinge at the WEST jamb
+// (X 30.3), opens INWARD (north) and rests flat on the INTERIOR face of the south wall
+// (X 27.35-30.3, in front of the 35SH window); its swing disc is centre (30.3, 31), radius 2.95,
+// inside this room. The sofa at Z centre 25.3 put its south end INSIDE that disc (SW corner 1.97 ft
+// from the hinge): in real life the door could not close. Per Jorge's ruling the sofa and coffee
+// table move north to Z centre 23.85 (sofa SW corner 3.41 ft from the hinge, 0.46 ft clear of the
+// disc) and the rug is re-framed to Z 19.5-27.9 (nearest point 3.10 ft from the hinge). The doors
+// themselves are NOT touched and NOT closed: every leaf stays open exactly as modeled. Declared
+// open doubt (Jorge): on the sealed plan the rear door's arc is drawn on the patio side with the
+// hinge at the east jamb, the opposite of the model; to be resolved in a future doors round. The
+// furniture fix covers the modeled case, and the patio side has no furniture in its swing either.
+sofa(32.1, 23.85, -Math.PI / 2, 7.5); coffeeTable(28.0, 23.85, Math.PI / 2, 4.2, 2.3); tvConsole(22.95, 25.6, Math.PI / 2, 6.5);
+rug(25.3, 19.5, 33.4, 27.9); floorLamp(22.85, 30.3);
 // History: the armchair first stood in open floor at (27.3, 21.2), right in the entry path (Emanuel's
 // catch, 12-dic-2026); moving it against Wall D at (32.4, 20.55) still crowded the entry and the
 // group read as piled up at the room's entrance, so Jorge removed it from the room altogether.
